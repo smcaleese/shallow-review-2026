@@ -327,10 +327,12 @@ def render_agenda_fields(cat: Category, taxonomy, empty_fields: list[str]) -> li
             lines.append(f"**{label}:**  ")
         empty_fields.append(f"{cat.id}: {label}")
 
+    # No trailing hard break ("  ") here: the item list follows directly, and some importers
+    # (e.g. Google Docs) turn a hard break before a list into an empty line.
     if sr.get("outputs"):
-        lines.append(f"**Outputs in {year}:**  \n*(SR2024 outputs: {sr['outputs']})*  ")
+        lines.append(f"**Outputs in {year}:**  \n*(SR2024 outputs: {sr['outputs']})*")
     else:
-        lines.append(f"**Outputs in {year}:**  ")
+        lines.append(f"**Outputs in {year}:**")
     return lines
 
 

@@ -1,0 +1,4 @@
+- The one I'm writing here
+- That Claude scrape and editorial that is linked in the main post
+- The 2025 editorial is inspiration for what to write
+- The Arxiv scraper has a script for generating the editorial
