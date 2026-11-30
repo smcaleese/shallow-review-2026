@@ -184,6 +184,7 @@ its fields are left empty. Agendas already in the file are kept unless you pass 
 | Export the pruned draft: each category's 10 most important entries | `uv run python src/export_draft.py --top 10 -o draft.md` | most important first; fails if an entry has no importance score (run `score_entries.py` first) |
 | Export the pruned draft: entries with importance ≥ 0.5, at most 10 per category | `uv run python src/export_draft.py --min-importance 0.5 --top 10 -o draft.md` | most important first (equal importance: best category fit first); a category with fewer than 10 such entries keeps only those. `--min-importance` is inclusive (0.5 keeps the entries scored exactly 0.50) |
 | Export the pruned draft used for 2026: at most 10 per category, importance ≥ 0.5, but at least 3 per category | `uv run python src/export_draft.py --top 10 --min-importance 0.5 --min-per-category 3 -o draft.md` | as above, except a category with fewer than 3 entries at 0.5 or above still shows its 3 most important, so thin agendas stay visible |
+| Update a draft with new sources without dropping any of its items | add `--keep-from draft-2026-v3.md` | every item of the earlier draft is kept (like `include` feedback); other items still fill each category's top N, so a new entry gets in only if it would make the top N. Items not in the database are listed as a warning, so add hand-added items as entries first (see "Updating the draft with new sources") |
 | Put a picture of the taxonomy at the top of the draft | add `--image ../taxonomy-discovery/results/agenda-bubbles-combined-classified.png` | the path is relative to the draft file; regenerate the picture with `uv run python bubble_chart_combined.py --from-db` in `taxonomy-discovery` after reclassifying |
 | Export the draft with each item's fit score, importance, id and summary | `uv run python src/export_draft.py --details -o draft.md` | By default each item shows only its title link, authors and date |
 | Export the draft from the enriched taxonomy, failing on empty fields | `uv run python src/export_draft.py --strict -o draft.md` | `--strict` fails if any agenda field is empty |
@@ -231,6 +232,23 @@ uv run python src/export_draft.py --top 10 \
 - Items are filed under whatever `taxonomy.yaml` holds when `classify_entries.py` runs, which is the 2026 taxonomy.
 - The worked examples in `prompts/classify.yaml` use category IDs from an older taxonomy. If the LLM returns an ID that
   is not a leaf of the current one, the item is marked `classify_error`; rerun those with `classify_entries.py --retry-errors`.
+
+## Updating the draft with new sources
+
+To add recent sources to an existing draft (draft v4 added late-November 2026 sources to v3) without changing the
+taxonomy or dropping any of the draft's items:
+
+1. Back up `data/data.db`, then rerun the scrapers for the new month only (see `../scraping-scripts/README.md`): the
+   arXiv scrape and shortlist with `--start-month`/`--end-month` and `--overwrite`, the forum shortlist with
+   `--start-month`/`--end-month`. Export the lists with `../scraping-scripts/export_for_pipeline.py`. Re-shortlisting a
+   month can drop a few of its earlier picks, so add any URL that was in the old list back to it.
+2. Queue, classify and score the new URLs (`add_entries.py` skips URLs already in the database; don't run
+   `reset_classify.py` or `score_entries.py --rescore`).
+3. Carry over hand edits made to the earlier draft: add hand-added items to `hand-picked-2026.txt` (then add, classify
+   and score them), record `include` / `exclude` / `reclassify` rows in the `feedback` table, and copy edited agenda
+   fields into `taxonomy-enriched.yaml`.
+4. Export with the earlier draft's options plus `--keep-from <earlier draft>`, regenerate the bubble chart, and check
+   that every item of the earlier draft is still there.
 
 ## The entries table
 
