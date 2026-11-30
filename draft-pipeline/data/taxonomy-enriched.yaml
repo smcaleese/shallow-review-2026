@@ -242,11 +242,12 @@ taxonomy:
         General approach: alignment engineering
         Target case: average case
         Key people:
-        - David Demitri Africa
-        - Elliott Thornley
-        - Dylan Hadfield-Menell
+        - Jan Leike
+        - Samuel R. Bowman
+        - Tomek Korbak
         - Karan Singhal
-        - Dan Hendrycks
+        - Dylan Hadfield-Menell
+        - Ariel D. Procaccia
         - Stephen Casper
         - Natasha Jaques
         Critiques: '[Consistency Training Can Entrench Misalignment](https://arxiv.org/abs/2606.03810), [Alignment Tampering:

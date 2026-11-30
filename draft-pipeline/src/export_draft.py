@@ -9,6 +9,7 @@ Basic usage (from the draft-pipeline folder):
     uv run python src/export_draft.py -o draft.md
     uv run python src/export_draft.py --top 10 -o draft.md   # each category's 10 most important items (score_entries.py)
     uv run python src/export_draft.py --min-importance 0.5 --top 10 -o draft.md   # importance >= 0.5, at most 10 each
+    uv run python src/export_draft.py --top 10 --keep-from draft-v3.md -o draft-v4.md   # v3's items + new top-10 items
 Reads taxonomy-enriched.yaml from the data folder if it exists, otherwise taxonomy.yaml.
 """
 
@@ -25,7 +26,7 @@ from rich.console import Console
 from shallow_review.common import DATA_PATH
 from shallow_review.data_db import data_db_locked
 from shallow_review.taxonomy import Category, load_taxonomy
-from shallow_review.utils import url_hash_short
+from shallow_review.utils import normalize_url, url_hash_short
 from terminal import run
 
 # Printed to stderr, because stdout may be the draft
@@ -88,6 +89,12 @@ def load_feedback(feedback_source: str) -> dict[str, dict]:
     return feedback
 
 
+def draft_item_urls(path: Path) -> set[str]:
+    """The (normalized) URLs of the items listed in an exported draft: lines like `- **[Title](url)**, ...`."""
+    text = path.read_text(encoding="utf-8")
+    return {normalize_url(url) for url in re.findall(r"^- \*\*\[.*?\]\((\S+?)\)\*\*", text, re.MULTILINE)}
+
+
 def query_rows(sources: set[str]) -> list:
     """The classified items, from the given sources if any."""
     sql = "SELECT url, classifier_output, importance FROM entries WHERE status = 'done'"
@@ -120,8 +127,13 @@ def title_key(title: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", title).strip()
 
 
-def group_by_category(rows: list, feedback_by_url: dict, args, review_year: int) -> tuple[dict, dict]:
-    """Returns ({category id: items, best fit first}, counts of what the feedback changed)."""
+def group_by_category(
+    rows: list, feedback_by_url: dict, args, review_year: int, keep_urls: frozenset[str] = frozenset()
+) -> tuple[dict, dict]:
+    """Returns ({category id: items, best fit first}, counts of what the feedback changed).
+
+    Items whose URL is in keep_urls (from --keep-from) are treated like "include" feedback: they survive the cut.
+    """
     items_by_category = defaultdict(list)
     counts = defaultdict(int)
 
@@ -168,7 +180,7 @@ def group_by_category(rows: list, feedback_by_url: dict, args, review_year: int)
             "needs_recategorization": needs_recategorization,
             "obsolete_llm_category": obsolete_llm,
             "category_count": len(category_ids),
-            "included": bool(feedback and feedback["has_include"]),
+            "included": bool(feedback and feedback["has_include"]) or url in keep_urls,
         }
         if in_review_window(item, review_year):
             for category_id in category_ids:
@@ -201,7 +213,8 @@ def group_by_category(rows: list, feedback_by_url: dict, args, review_year: int)
                 keep = max(keep, min(args.min_per_category, len(items)))
             if args.top:
                 keep = min(keep, args.top)
-            # Items a human marked "include" survive the cut
+            # Items a human marked "include" (or listed in --keep-from's draft) survive the cut. The sort ignores
+            # them, so they only take a top-N slot they earn and other items still compete for the rest
             before = len(items)
             items[:] = items[:keep] + [item for item in items[keep:] if item["included"]]
             counts["pruned"] += before - len(items)
@@ -252,6 +265,8 @@ def render_header(args, sources: set[str], counts: dict, items_by_category: dict
         rule += [f"at most the {args.top} most important"] if args.top else []
         rule += [f"at least {args.min_per_category} per category"] if args.min_per_category else []
         lines.append(f"**Kept per category:** {', '.join(rule)} ({counts['pruned']} pruned)")
+    if args.keep_from:
+        lines.append(f"**Also kept:** every item of {args.keep_from.name}")
     if counts["duplicates"]:
         lines.append(f"**Duplicates dropped (same title, another URL):** {counts['duplicates']}")
     if args.respect_feedback:
@@ -407,6 +422,12 @@ def main() -> None:
         default=0,
         help="With --min-importance, still keep each category's N most important items even if they score lower",
     )
+    parser.add_argument(
+        "--keep-from",
+        type=Path,
+        help="Earlier exported draft whose items all survive the --top / --min-importance cut, like 'include' feedback; "
+        "other items still fill the top N as usual. For updating a draft without dropping its items",
+    )
     parser.add_argument("--strict", action="store_true", help="Fail if any agenda field of a printed category is empty")
     args = parser.parse_args()
 
@@ -426,7 +447,17 @@ def main() -> None:
         err_console.print("[yellow]No items found matching filters[/yellow]")
         return
 
-    items_by_category, counts = group_by_category(rows, feedback_by_url, args, taxonomy.year)
+    keep_urls: frozenset[str] = frozenset()
+    if args.keep_from:
+        keep_urls = frozenset(draft_item_urls(args.keep_from))
+        missing = keep_urls - {row["url"] for row in rows}
+        err_console.print(f"Keeping the {len(keep_urls)} items of {args.keep_from}")
+        if missing:
+            err_console.print(f"[yellow]{len(missing)} of them are not classified entries, so they can't be kept:[/yellow]")
+            for url in sorted(missing):
+                err_console.print(f"  {url}")
+
+    items_by_category, counts = group_by_category(rows, feedback_by_url, args, taxonomy.year, keep_urls)
 
     lines = render_taxonomy(taxonomy, items_by_category)
     if args.image:  # a picture of the taxonomy under the outline's heading
