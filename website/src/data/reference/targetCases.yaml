@@ -1,0 +1,13 @@
+# Ids match the "Target case" values in the draft
+cases:
+  - id: average-case
+    name: Average Case
+    description: Focuses on typical expected outcomes rather than extreme scenarios. Emphasizes practical safety measures that work well in normal operation, without necessarily handling all edge cases.
+
+  - id: pessimistic-case
+    name: Pessimistic Case
+    description: Assumes AI alignment is difficult and that achieving safe AI requires substantial effort, novel breakthroughs, or solving hard open problems. Prioritizes robustness against adversarial or deceptive AI behavior.
+
+  - id: worst-case
+    name: Worst Case
+    description: Designs for the most challenging possible scenarios, including highly capable adversarial AI systems. Prioritizes formal guarantees and provable safety properties over practical convenience.
