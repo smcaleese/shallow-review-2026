@@ -16,8 +16,8 @@ For a more in-depth review of AI alignment methods currently in use, see [The Sa
 
 ## Authors
 
-TODO: authors
+Stephen McAleese, Jord Nguyen, Lenz Dagohoy, Boden Moraski, Gavin Leech
 
 ## Acknowledgments
 
-TODO
+Thanks to Gavin Leech and Tomáš Gavenčiak for feedback on the editorial and for helping with the project.
