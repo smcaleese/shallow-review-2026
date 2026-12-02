@@ -1,0 +1,9 @@
+# Ids match the "General approach" values in the draft
+approaches:
+  - id: alignment-engineering
+    name: Alignment engineering
+    description: Building methods that make models safer.
+
+  - id: misalignment-science
+    name: Misalignment science
+    description: Understanding how and why models become misaligned.
