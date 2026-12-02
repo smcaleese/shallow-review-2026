@@ -121,10 +121,10 @@ const getText = (prefix) => {
   return text.get(key).join("\n").trim();
 };
 
-// The title section is: authors, a "Website · Data · Repo" line, links, then the introduction.
-const [authors, linkBar, links, ...intro] = getText("Shallow review").split(/\n{2,}/);
-assert(linkBar.startsWith("**Website**"), "The post's header has changed: update convert-draft.js");
-assert(/TODO/.test(links), "The post's links are filled in: show them on the About page and update convert-draft.js");
+// The title section is: authors, a "Website · Data · Repo" line, then the introduction.
+// The link line is left out because the sidebar already has the data and repo links.
+const [authors, linkBar, ...intro] = getText("Shallow review").split(/\n{2,}/);
+assert(linkBar.startsWith("[**Website**]"), "The post's header has changed: update convert-draft.js");
 
 const pages = {
   about: `${intro.join("\n\n")}\n\n## Authors\n\n${authors}\n\n## Acknowledgments\n\n${getText("Acknowledgments")}`,
