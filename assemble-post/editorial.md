@@ -1,6 +1,6 @@
  (This will be pasted at the top of the main post)
 
-This is the fourth annual review of what is going on in technical AI safety. You could stop reading here and instead explore the data on the shallow review website.
+This is the fourth annual review of what is going on in technical AI safety. You could stop reading here and instead explore the data on the [shallow review website](https://2026.shallowreview.net).
 
 Here, "AI safety" specifically means technical AI work intended to prevent future AI systems from having a large unintended negative effect on the world covering topics such as AI alignment, control, monitoring, scalable oversight, and evaluations.
 
@@ -8,7 +8,7 @@ It is shallow in the sense that 1\) we are not specialists in almost any of it a
 
 Like last year, this year’s post is substantially a list of lists, structuring about 400 papers and posts into 51 agendas.
 
-This year we chose five meta-agendas to organize the rest of the sub-agendas: training aligned models, understanding models, deploying models safely, automated alignment, theory & safety by construction, and the wider picture.
+This year we chose six meta-agendas to organize the rest of the sub-agendas: training aligned models, understanding models, deploying models safely, make AI solve it, theory & safety by construction, and the wider picture.
 
 The goal is to give an overview of what AI safety researchers worked on this year: a snapshot of the main agendas and the kind of work happening in each.
 
