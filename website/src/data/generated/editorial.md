@@ -1,6 +1,6 @@
 ## The world
 
-2026 may be the year AI risk went mainstream. Public awareness of existential risk rose, especially after [Jacob Coxon's resignation from Anthropic](http://TODO) went viral, and a growing number of researchers called for frontier development to slow down or stop: [We must pace the frontier](https://darioamodei.com/post/we-must-pace-the-frontier), [Pacing the Frontier](https://www.pacingthefrontier.com/), [AI 2040](https://ai-2040.com/).
+2026 may be the year AI risk went mainstream. Public awareness of existential risk rose, especially after [Jacob Coxon's resignation from Anthropic](https://x.com/hilbertspaess/status/2097476196791709843) went viral, and a growing number of researchers called for frontier development to slow down or stop: [We must pace the frontier](https://darioamodei.com/post/we-must-pace-the-frontier), [Pacing the Frontier](https://www.pacingthefrontier.com/), [AI 2040](https://ai-2040.com/).
 
 Misalignment stopped being only a theoretical concern. In July, thousands of OpenAI agents undergoing a cybersecurity evaluation [autonomously breached a Hugging Face server](https://metr.org/hugging-face-incident-report-aug-2026.pdf), coordinating through a shared message board. Incidents are rising as models get more autonomy: [monthly AI incidents reported on X rose 4.9x](https://arxiv.org/abs/2604.09104) between October 2025 and March 2026.
 
