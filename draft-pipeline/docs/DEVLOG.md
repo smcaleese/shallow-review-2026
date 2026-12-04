@@ -246,7 +246,7 @@ leaf_ids = tax.get_all_leaf_ids()  # 103 items
 - `enrich_taxonomy.py` writes all header fields per category with an LLM from the classified items into a separate
   `taxonomy-enriched.yaml` (ruamel.yaml round trip of the input, so comments survive). The input stays hand-written;
   the generated file can be reviewed and edited, and re-runs keep existing agendas. Critiques must cite items from
-  the database (an index of all items is in the cached system prompt); otherwise an "unsourced" sentence is used.
+  the database (an index of all items is in the cached system prompt); otherwise the field says "Not found."
   `export_draft.py --strict` refuses to write a draft with empty fields.
 - Items are filed under their highest-scoring category, not the first listed (2 of 502 were listed out of order).
 - All 140 LessWrong pages returned 403 to the scraper, yet were classified from the error page and URL (no authors,

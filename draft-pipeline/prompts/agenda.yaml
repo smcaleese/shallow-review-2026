@@ -51,8 +51,6 @@ write_agenda:
       really are critiques; an empty list is fine. At most 4.
       Example: [{"paper_id": "a1b2c3d4", "note": "Shows probes trained on one model organism fail to transfer to
       naturally arising deception."}]
-    - `critique_fallback` (string): One sentence stating the strongest standing objection to this agenda, in your
-      own words. Used only if `critiques` is empty, and marked in the review as unsourced.
     - `comment` (string): Anything an editor should check, e.g. outputs that seem misfiled, or a field you were
       unsure about. Empty string if nothing.
 
@@ -108,7 +106,6 @@ write_agenda:
       "target_case": <one of {{ target_case_options | join(", ") }}>,
       "key_people": [<name from the author lists>, ...],
       "critiques": [{"paper_id": <id from the index>, "note": <one sentence>}, ...],
-      "critique_fallback": <one sentence>,
       "comment": <notes for the editor, or "">
     }
     ```

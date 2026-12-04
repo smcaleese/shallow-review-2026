@@ -256,8 +256,8 @@ The classification taxonomy defines a hierarchical category structure for classi
   - `is_leaf`: Can be explicitly set in YAML, otherwise inferred from presence of children
   - `agenda`: Only in the enriched taxonomy (`taxonomy-enriched.yaml`, written by `src/enrich_taxonomy.py`,
     `src/enrich_taxonomy.py`, prompt `prompts/agenda.yaml`). Agenda field values keyed by agenda field name, as
-    markdown (`Key people` is a list; `See also` links to `#<category id>`; `Critiques` links cited items, or is an
-    LLM-written sentence marked "unsourced"). Also `Comment (internal)`, the LLM's notes for editors, not printed
+    markdown (`Key people` is a list; `See also` links to `#<category id>`; `Critiques` links cited items, or is
+    "Not found." if there are none). Also `Comment (internal)`, the LLM's notes for editors, not printed
 
 ### Top-Level Categories
 
