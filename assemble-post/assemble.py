@@ -128,15 +128,16 @@ def main() -> None:
     closing = [p.read_text(encoding="utf-8") for p in sorted(args.sections.glob("*.md"))]
     parts = [HEADER, editorial, taxonomy, "---", body, *closing]
     text = "\n\n".join(p.strip() for p in parts) + "\n"
-    # A list needs a blank line before it (e.g. after "**Outputs in 2026:**"), or pandoc and Google Docs
-    # run its items into the previous paragraph
-    text = re.sub(r"(?m)^((?![-*] )\S.*)\n(?=[-*] )", r"\1\n\n", text)
+    # A list needs a blank line before it, or some Markdown readers run its items into the previous paragraph.
+    # The exception is "**Outputs in 2026:**", which sits directly above its papers (pandoc is told to allow this).
+    text = re.sub(r"(?m)^((?![-*] |\*\*Outputs in 2026:)\S.*)\n(?=[-*] )", r"\1\n\n", text)
+    text = re.sub(r"(?m)^(\*\*Outputs in 2026:\*\*.*)\n\n+(?=[-*] )", r"\1\n", text)
     args.output.write_text(text, encoding="utf-8")
     print(f"Wrote {args.output.name}: " + ", ".join(f"{k[2:]}={v}" for k, v in counts.items()))
     if args.docx:
         # For Google Docs: upload the .docx to Drive and open it with Google Docs; the charts are embedded
         docx = args.output.with_suffix(".docx")
-        subprocess.run(["pandoc", str(args.output), "-f", "markdown", "-t", "docx",
+        subprocess.run(["pandoc", str(args.output), "-f", "markdown+lists_without_preceding_blankline", "-t", "docx",
                         f"--resource-path={args.output.parent}", "-o", str(docx)], check=True)
         print(f"Wrote {docx.name}")
 

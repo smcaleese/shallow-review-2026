@@ -49,7 +49,6 @@ class AgendaResult(BaseModel):
     target_case: str
     key_people: list[str]
     critiques: list[CritiqueRef]
-    critique_fallback: str  # main objection in one sentence, used when no item critiques the agenda
     comment: str = ""
 
 
@@ -160,7 +159,7 @@ def write_agenda(
     if len(see_also) < len(result.see_also):
         logger.warning(f"{cat.id}: dropped see-also IDs: {set(result.see_also) - set(see_also)}")
 
-    # Critiques: cited items only; without any, the LLM's one-sentence objection, marked as unsourced
+    # Critiques: cited items only; without any, "Not found."
     papers_by_id = {p["id"]: p for p in papers}
     # The LLM's note per critique only helps it choose; the draft lists the links alone
     critiques = [
@@ -178,7 +177,7 @@ def write_agenda(
         "General approach": result.general_approach,
         "Target case": result.target_case,
         "Key people": key_people,
-        "Critiques": ", ".join(critiques) if critiques else f"*(unsourced, LLM-drafted)* {result.critique_fallback}",
+        "Critiques": ", ".join(critiques) if critiques else "Not found.",
     }
     if result.comment:
         agenda["Comment (internal)"] = result.comment

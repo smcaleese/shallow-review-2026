@@ -211,8 +211,7 @@ taxonomy:
         - Niels Warncke
         - Zhengxuan Wu
         - James Chua
-        Critiques: '*(unsourced, LLM-drafted)* Findings come mostly from narrow fine-tuning experiments on small or open models,
-          so predictive regularities may not hold for frontier-scale, multi-stage post-training.'
+        Critiques: Not found.
         Comment (internal): Several outputs (Story Imprinting, Persona Hierarchy Model, Consciousness Cluster,
           helpful-only misgeneralization) overlap with persona_science or emergent_misalignment. The Claude 3 Opus
           gradient hacking post is conceptual and may fit better elsewhere. Negation Neglect and Story Imprinting each
@@ -461,9 +460,7 @@ taxonomy:
         - Zachary Wojtowicz
         - Nigel Shadbolt
         - Marina Jirotka
-        Critiques: '*(unsourced, LLM-drafted)* Social-choice guarantees assume honest, well-elicited and representative preference
-          data and a legitimate way to pick the aggregation rule, none of which current RLHF pipelines supply, and they say
-          little about whether aggregation holds up for superhuman or deceptive models.'
+        Critiques: Not found.
         Comment (internal): Only three outputs, mostly theory or survey with one small empirical test. The 2026 papers
           listed are not clearly critiques of this agenda, so critiques are left empty.
     - id: model_welfare
@@ -634,9 +631,7 @@ taxonomy:
         - Garrett Baker
         - Stan van Wingerden
         - William Snell
-        Critiques: '*(unsourced, LLM-drafted)* Susceptibility and LLC methods have so far been shown mostly on small models
-          and toy settings, and it is unclear that they scale to frontier models or yield safety-relevant, actionable findings
-          beyond what other interpretability tools give.'
+        Critiques: Not found.
         Comment (internal): Output 7ff0e569 (Deep learning as program synthesis) is a conceptual argument and 913d0d38
           (Goodfire, learning dynamics of capacity) is only loosely connected to SLT, so both may be weakly fit.
           2bc55777 and 4ddfb6d9 are duplicate entries of the same paper, and 4ddfb6d9 lacks an organization.
@@ -1178,8 +1173,7 @@ taxonomy:
         - David Rein
         - Buck Shlegeris
         - Gosha Kozhevnikov
-        Critiques: '*(unsourced, LLM-drafted)* Human-designed or prompted attack policies may be much weaker or differently
-          shaped than what a genuinely scheming model would do, so measured safety may be overestimated.'
+        Critiques: Not found.
         Comment (internal): Screwtape (94db3fb5, 3669bb1e) and MonitoringBench (0ed1caf1, 74a1ce96) appear as duplicate
           entries. Some outputs (e.g. ac0beb65, d3769f24, e8d1b8c4, 52fd3346, 2f8947e2) could fit neighbouring agendas.
           Critiques left empty because no output clearly argues against the agenda.
@@ -1509,8 +1503,7 @@ taxonomy:
       - David Lorell
       - Jan_Kulveit
       - Daniel C
-      Critiques: '*(unsourced, LLM-drafted)* The formal results are proven in idealized probabilistic settings and have not
-        been shown to explain or predict what real trained networks represent, so their relevance to alignment is unestablished.'
+      Critiques: Not found.
       Comment (internal): Jan_Kulveit's convergent abstraction hypothesis is a weaker alternative to natural
         abstractions rather than a direct extension. The general_approach label is a loose fit for a theory agenda.
   - id: heuristic_explanations
@@ -1539,8 +1532,7 @@ taxonomy:
       - George Robinson
       - Eric Neyman
       - Gabriel Wu
-      Critiques: '*(unsourced, LLM-drafted)* All results so far are on random or tiny networks, and it is unproven that mechanistic
-        estimators will scale to trained frontier models or beat sampling there.'
+      Critiques: Not found.
       Comment (internal): Outputs 248eadfb and d9acb034 are duplicates of the same post under different author names
         (Michael Winer and Mikewins). Key people drawn from author lists; Mikewins omitted as a likely alias.
   - id: brain_like_agi_safety
@@ -1629,8 +1621,7 @@ taxonomy:
       - Sahar Abdelnabi
       - Anthony DiGiovanni
       - Alex Mallen
-      Critiques: '*(unsourced, LLM-drafted)* Most results come from small, stylised simulations with prompted agents, so it
-        is unclear they predict the behaviour of real, capable agent populations in deployment.'
+      Critiques: Not found.
       Comment (internal): Mostly misalignment science, but PACT (e7d96523) and the prosocial-agents paper (9121a636)
         propose mitigations. 11a63f42 is a position piece. Some outputs (e.g. 541944d4, b3e0e9e7) overlap with
         cot_control_and_steganography and control_settings_and_protocols.
@@ -1666,9 +1657,7 @@ taxonomy:
         - Olli Järviniemi
         - David Bau
         - Tim Hua
-        Critiques: '*(unsourced, LLM-drafted)* Incident evidence is anecdotal and often rests on partial public information
-          or lab-provided transcripts, so causal attributions such as grader-gaming versus instruction-following are hard
-          to verify and selection effects obscure true base rates.'
+        Critiques: Not found.
         Comment (internal): Several entries are duplicates or cross-posts (the Greenblatt et al. investigation, Mallen's
           notes post, the Transluce 'Measuring coding agent misalignment' post, and the OpenAI-HuggingFace reproduction,
           which also appears under auditing_methods). 'Agents of Chaos' and 'Agent Meltdowns' are red-teaming/testbed
@@ -1700,8 +1689,7 @@ taxonomy:
         - Canfer Akbulut
         - Laura Weidinger
         - Thomas H. Costello
-        Critiques: '*(unsourced, LLM-drafted)* Short, self-reported user studies and chat-log classifiers may not capture
-          real long-term harms, and they say little about extreme-risk misalignment of the kind most safety work targets.'
+        Critiques: Not found.
         Comment (internal): The conspiracy persuasion output (169d6130) could be filed as manipulation here, and its
           finding that LLMs can also persuade toward truth is not clearly harmful. Fields were chosen from a small set
           of mostly human-subject studies.
@@ -1799,8 +1787,7 @@ taxonomy:
         - Jesse Hoogland
         - Edward James Young
         - Owen Cotton-Barratt
-        Critiques: '*(unsourced, LLM-drafted)* Strategy essays and retrospectives are mostly opinion without empirical tests,
-          so their prioritisation claims are hard to verify or falsify.'
+        Critiques: Not found.
         Comment (internal): Output d613e2d7 (model organisms confessing when offered a deal) is filed here as a
           deals-with-AIs proposal test, but could fit introspection_and_self_report or model_organisms. The
           Corrigibility Research Fund posts (79aa17da, 66c55e12) are funding strategy and sit here, though they relate

@@ -291,9 +291,7 @@
             - Niels Warncke
             - Zhengxuan Wu
             - James Chua
-          critiques: >-
-            *(unsourced, LLM-drafted)* Findings come mostly from narrow fine-tuning experiments on small or open models,
-            so predictive regularities may not hold for frontier-scale, multi-stage post-training.
+          critiques: Not found.
           papers:
             - title: 'Negation Neglect: When models fail to learn negations in training'
               url: https://arxiv.org/abs/2605.13829
@@ -799,10 +797,7 @@
             - Zachary Wojtowicz
             - Nigel Shadbolt
             - Marina Jirotka
-          critiques: >-
-            *(unsourced, LLM-drafted)* Social-choice guarantees assume honest, well-elicited and representative
-            preference data and a legitimate way to pick the aggregation rule, none of which current RLHF pipelines
-            supply, and they say little about whether aggregation holds up for superhuman or deceptive models.
+          critiques: Not found.
           papers:
             - title: Algorithmic Impact Reveals the Hidden Social Choice Structure of Alignment
               url: https://arxiv.org/abs/2608.24046
@@ -1096,10 +1091,7 @@
             - Garrett Baker
             - Stan van Wingerden
             - William Snell
-          critiques: >-
-            *(unsourced, LLM-drafted)* Susceptibility and LLC methods have so far been shown mostly on small models and
-            toy settings, and it is unclear that they scale to frontier models or yield safety-relevant, actionable
-            findings beyond what other interpretability tools give.
+          critiques: Not found.
           papers:
             - title: 'Patterning: The Dual of Interpretability'
               url: https://timaeus.co/research/2026-01-20-patterning
@@ -2201,9 +2193,7 @@
             - David Rein
             - Buck Shlegeris
             - Gosha Kozhevnikov
-          critiques: >-
-            *(unsourced, LLM-drafted)* Human-designed or prompted attack policies may be much weaker or differently
-            shaped than what a genuinely scheming model would do, so measured safety may be overestimated.
+          critiques: Not found.
           papers:
             - title: 'Red-Teaming Auto Mode: Improving Blocking Classifiers Against Malign Coding Agents'
               url: https://arxiv.org/abs/2609.19587
@@ -2814,10 +2804,7 @@
             - David Lorell
             - Jan_Kulveit
             - Daniel C
-          critiques: >-
-            *(unsourced, LLM-drafted)* The formal results are proven in idealized probabilistic settings and have not
-            been shown to explain or predict what real trained networks represent, so their relevance to alignment is
-            unestablished.
+          critiques: Not found.
           papers:
             - title: 'Redux: (∃ Stochastic Natural Latent) Implies (∃ Deterministic Natural Latent)'
               url: https://lesswrong.com/posts/TgboJpeN95bs84odk/redux-stochastic-natural-latent-implies-deterministic
@@ -2855,9 +2842,7 @@
             - George Robinson
             - Eric Neyman
             - Gabriel Wu
-          critiques: >-
-            *(unsourced, LLM-drafted)* All results so far are on random or tiny networks, and it is unproven that
-            mechanistic estimators will scale to trained frontier models or beat sampling there.
+          critiques: Not found.
           papers:
             - title: Estimating the expected output of wide random MLPs more efficiently than sampling
               url: https://arxiv.org/abs/2605.05179
@@ -2984,9 +2969,7 @@
             - Sahar Abdelnabi
             - Anthony DiGiovanni
             - Alex Mallen
-          critiques: >-
-            *(unsourced, LLM-drafted)* Most results come from small, stylised simulations with prompted agents, so it is
-            unclear they predict the behaviour of real, capable agent populations in deployment.
+          critiques: Not found.
           papers:
             - title: AI Organizations are More Effective but Less Aligned than Individual Agents
               url: https://arxiv.org/abs/2604.10290
@@ -3058,10 +3041,7 @@
             - Olli Järviniemi
             - David Bau
             - Tim Hua
-          critiques: >-
-            *(unsourced, LLM-drafted)* Incident evidence is anecdotal and often rests on partial public information or
-            lab-provided transcripts, so causal attributions such as grader-gaming versus instruction-following are hard
-            to verify and selection effects obscure true base rates.
+          critiques: Not found.
           papers:
             - title: >-
                 Brief independent investigation of agents’ behavior, reasoning and collaboration in the OpenAI / Hugging
@@ -3130,9 +3110,7 @@
             - Canfer Akbulut
             - Laura Weidinger
             - Thomas H. Costello
-          critiques: >-
-            *(unsourced, LLM-drafted)* Short, self-reported user studies and chat-log classifiers may not capture real
-            long-term harms, and they say little about extreme-risk misalignment of the kind most safety work targets.
+          critiques: Not found.
           papers:
             - title: Sycophantic AI decreases prosocial intentions and promotes dependence
               url: https://doi.org/10.1126/science.aec8352
@@ -3317,9 +3295,7 @@
             - Jesse Hoogland
             - Edward James Young
             - Owen Cotton-Barratt
-          critiques: >-
-            *(unsourced, LLM-drafted)* Strategy essays and retrospectives are mostly opinion without empirical tests, so
-            their prioritisation claims are hard to verify or falsify.
+          critiques: Not found.
           papers:
             - title: Model organisms (sometimes) confess their misalignment when offered a deal
               url: https://lesswrong.com/posts/kaMXwA9LjrRbekmsQ/model-organisms-sometimes-confess-their-misalignment-when

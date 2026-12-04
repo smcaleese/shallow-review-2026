@@ -191,7 +191,7 @@
 **General approach:** misalignment science  
 **Target case:** average case  
 **Key people:** Owain Evans, Harry Mayne, Lev McKinney, Jan Betley, Niels Warncke, Zhengxuan Wu, James Chua  
-**Critiques:** *(unsourced, LLM-drafted)* Findings come mostly from narrow fine-tuning experiments on small or open models, so predictive regularities may not hold for frontier-scale, multi-stage post-training.  
+**Critiques:** Not found.  
 **Outputs in 2026:**
 - **[Negation Neglect: When models fail to learn negations in training](https://arxiv.org/abs/2605.13829)**, *Harry Mayne, Lev McKinney, Jan Dubiński et al.*, 2026-05-13
 - **[Mass Producing Training Data with Surprising Side Effects](https://arxiv.org/abs/2611.06324)**, *Yaowen Ye, Jacob Steinhardt, Sarah Schwettmann et al.*, 2026-11-04
@@ -365,7 +365,7 @@
 **General approach:** alignment engineering  
 **Target case:** average case  
 **Key people:** Ariel Procaccia, Daniel Halpern, Evi Micha, Finale Doshi-Velez, Zachary Wojtowicz, Nigel Shadbolt, Marina Jirotka  
-**Critiques:** *(unsourced, LLM-drafted)* Social-choice guarantees assume honest, well-elicited and representative preference data and a legitimate way to pick the aggregation rule, none of which current RLHF pipelines supply, and they say little about whether aggregation holds up for superhuman or deceptive models.  
+**Critiques:** Not found.  
 **Outputs in 2026:**
 - **[Algorithmic Impact Reveals the Hidden Social Choice Structure of Alignment](https://arxiv.org/abs/2608.24046)**, *Zachary Wojtowicz, Michelle Si, Finale Doshi-Velez et al.*, 2026-08-25
 - **[Distortion of AI Alignment Revisited: RLHF is a Decent Utilitarian Aligner](https://arxiv.org/abs/2609.12651)**, *Kazusato Oko, Annie Ulichney, Nika Haghtalab et al.*, 2026-09-11
@@ -480,7 +480,7 @@
 **General approach:** misalignment science  
 **Target case:** pessimistic case  
 **Key people:** Daniel Murfet, George Wang, Andrew Gordon, Garrett Baker, Stan van Wingerden, William Snell  
-**Critiques:** *(unsourced, LLM-drafted)* Susceptibility and LLC methods have so far been shown mostly on small models and toy settings, and it is unclear that they scale to frontier models or yield safety-relevant, actionable findings beyond what other interpretability tools give.  
+**Critiques:** Not found.  
 **Outputs in 2026:**
 - **[Patterning: The Dual of Interpretability](https://timaeus.co/research/2026-01-20-patterning)**, *George Wang, Daniel Murfet*, 2026-01-20
 - **[Spectroscopy at Scale: Finding Interpretable Structure in Pythia-1.4B](https://timaeus.co/research/2026-04-21-spectroscopy-main)**, *Daniel Murfet, Andrew Gordon, Max Adam et al.*, 2026-04-21
@@ -862,7 +862,7 @@
 **General approach:** alignment engineering  
 **Target case:** worst case  
 **Key people:** Tyler Tracy, Fabien Roger, Monika Jotautaitė, Joachim Schaeffer, David Rein, Buck Shlegeris, Gosha Kozhevnikov  
-**Critiques:** *(unsourced, LLM-drafted)* Human-designed or prompted attack policies may be much weaker or differently shaped than what a genuinely scheming model would do, so measured safety may be overestimated.  
+**Critiques:** Not found.  
 **Outputs in 2026:**
 - **[Red-Teaming Auto Mode: Improving Blocking Classifiers Against Malign Coding Agents](https://arxiv.org/abs/2609.19587)**, *Alex Remedios, Simon Storf, Fabien Roger et al.*, 2026-09-17
 - **[Introducing MonitoringBench](https://lesswrong.com/posts/2YyEQhFRyaBCgfRWd/introducing-monitoringbench)**, *monika_j, Angel Martinez, Tyler Tracy et al.*, 2026-06-21
@@ -1089,7 +1089,7 @@
 **General approach:** misalignment science  
 **Target case:** worst case  
 **Key people:** Alfred Harwood, Jeremy Gillen, Sam Eisenstat, David Lorell, Jan_Kulveit, Daniel C  
-**Critiques:** *(unsourced, LLM-drafted)* The formal results are proven in idealized probabilistic settings and have not been shown to explain or predict what real trained networks represent, so their relevance to alignment is unestablished.  
+**Critiques:** Not found.  
 **Outputs in 2026:**
 - **[Redux: (∃ Stochastic Natural Latent) Implies (∃ Deterministic Natural Latent)](https://lesswrong.com/posts/TgboJpeN95bs84odk/redux-stochastic-natural-latent-implies-deterministic)**, *David Lorell*, 2026-08-11
 - **[A summary of Condensation and its relation to Natural Latents](https://lesswrong.com/posts/agw7HhW4cWjADpBgo/a-summary-of-condensation-and-its-relation-to-natural)**, *Jeremy Gillen, Daniel C*, 2026-03-04
@@ -1106,7 +1106,7 @@
 **General approach:** alignment engineering  
 **Target case:** worst case  
 **Key people:** Jacob Hilton, Paul Christiano, Wilson Wu, Victor Lecomte, Michael Winer, George Robinson, Eric Neyman, Gabriel Wu  
-**Critiques:** *(unsourced, LLM-drafted)* All results so far are on random or tiny networks, and it is unproven that mechanistic estimators will scale to trained frontier models or beat sampling there.  
+**Critiques:** Not found.  
 **Outputs in 2026:**
 - **[Estimating the expected output of wide random MLPs more efficiently than sampling](https://arxiv.org/abs/2605.05179)**, *Wilson Wu, Victor Lecomte, Michael Winer et al.*, 2026-05-06
 - **[AlgZoo: uninterpreted models with fewer than 1,500 parameters](https://lesswrong.com/posts/x8BbjZqooS4LFXS8Z/algzoo-uninterpreted-models-with-fewer-than-1-500-parameters)**, *Jacob Hilton*, 2026-01-26
@@ -1164,7 +1164,7 @@
 **General approach:** misalignment science  
 **Target case:** pessimistic case  
 **Key people:** Christian Schroeder de Witt, David Demitri Africa, Judy Hanwen Shen, Lewis Hammond, Eugene Bagdasarian, Sahar Abdelnabi, Anthony DiGiovanni, Alex Mallen  
-**Critiques:** *(unsourced, LLM-drafted)* Most results come from small, stylised simulations with prompted agents, so it is unclear they predict the behaviour of real, capable agent populations in deployment.  
+**Critiques:** Not found.  
 **Outputs in 2026:**
 - **[AI Organizations are More Effective but Less Aligned than Individual Agents](https://arxiv.org/abs/2604.10290)**, *Judy Hanwen Shen, Daniel Zhu, Siddarth Srinivasan et al.*, 2026-04-11
 - **[Inter-Agent Influence: Evaluating Persuasion, Deception, and Coercion in Multi-Agent Systems](https://arxiv.org/abs/2611.04556)**, *Chandler Smith, Qi Guo, Cecilia Elena Tilli et al.*, 2026-11-03
@@ -1193,7 +1193,7 @@
 **General approach:** misalignment science  
 **Target case:** pessimistic case  
 **Key people:** Jack Cable, Jacob Steinhardt, Selena Zhang, Ryan Greenblatt, Alex Mallen, Olli Järviniemi, David Bau, Tim Hua  
-**Critiques:** *(unsourced, LLM-drafted)* Incident evidence is anecdotal and often rests on partial public information or lab-provided transcripts, so causal attributions such as grader-gaming versus instruction-following are hard to verify and selection effects obscure true base rates.  
+**Critiques:** Not found.  
 **Outputs in 2026:**
 - **[Brief independent investigation of agents’ behavior, reasoning and collaboration in the OpenAI / Hugging Face hacking incident](https://redwoodresearch.org/research/hugging-face-incident)**, *Ryan Greenblatt, Ajeya Cotra, Hjalmar Wijk*, 2026-08-26
 - **[Alignment Investigation of Mythos 5's behaviour in UK AISI's July 2026 Security Incident](https://arxiv.org/abs/2611.10030)**, *Olli Järviniemi, Alexandra Souly, Abby D'Cruz et al.*, 2026-11-05
@@ -1217,7 +1217,7 @@
 **General approach:** misalignment science  
 **Target case:** average case  
 **Key people:** Lujain Ibrahim, Myra Cheng, Cinoo Lee, Mrinank Sharma, Kartik Chandra, Canfer Akbulut, Laura Weidinger, Thomas H. Costello  
-**Critiques:** *(unsourced, LLM-drafted)* Short, self-reported user studies and chat-log classifiers may not capture real long-term harms, and they say little about extreme-risk misalignment of the kind most safety work targets.  
+**Critiques:** Not found.  
 **Outputs in 2026:**
 - **[Sycophantic AI decreases prosocial intentions and promotes dependence](https://doi.org/10.1126/science.aec8352)**, *Myra Cheng, Cinoo Lee, Pranav Khadpe et al.*, 2026-03-26
 - **[Who's in Charge? Disempowerment Patterns in Real-World LLM Usage](https://arxiv.org/abs/2601.19062)**, *Mrinank Sharma, Miles McCain, Raymond Douglas et al.*, 2026-01-27
@@ -1287,7 +1287,7 @@
 **General approach:** misalignment science  
 **Target case:** pessimistic case  
 **Key people:** Max Harms, Richard Ngo, Daniel Tan, Geoffrey Irving, Jesse Hoogland, Edward James Young, Owen Cotton-Barratt  
-**Critiques:** *(unsourced, LLM-drafted)* Strategy essays and retrospectives are mostly opinion without empirical tests, so their prioritisation claims are hard to verify or falsify.  
+**Critiques:** Not found.  
 **Outputs in 2026:**
 - **[Model organisms (sometimes) confess their misalignment when offered a deal](https://lesswrong.com/posts/kaMXwA9LjrRbekmsQ/model-organisms-sometimes-confess-their-misalignment-when)**, *Mark Keavney, Francis Rhys Ward*, 2026-09-16
 - **[Loss of Oversight: How AI systems may become harder to audit, monitor, and investigate](https://aisi.gov.uk/research/loss-of-oversight-how-ai-systems-may-become-harder-to-audit-monitor-and-investigate)**, *Jordan Taylor, Max Heitmann, Ed Fage et al.*, 2026-05-21
